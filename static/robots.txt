@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /reports
+Disallow: /inquiry
+Disallow: /captcha/
+
+User-agent: Googlebot
+Allow: /

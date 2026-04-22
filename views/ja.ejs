@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Inc. — ホーム</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/ja">ホーム</a>
+        <div class="dropdown">
+            <a href="/about">会社情報 ▾</a>
+            <div class="dropdown-menu">
+                <a href="/about">会社概要</a>
+                <a href="/team">チーム紹介</a>
+            </div>
+        </div>
+        <a href="/reports">レポート</a>
+        <div class="dropdown">
+            <a href="/contact">お問い合わせ ▾</a>
+            <div class="dropdown-menu">
+                <a href="/contact">お問い合わせ</a>
+                <a href="/inquiry">お問い合わせフォーム</a>
+            </div>
+        </div>
+        <a href="/" style="margin-left:auto; font-size:0.85rem; color:#666;">🇬🇧 English</a>
+    </nav>
+
+    <header>
+        <h1>Nexora Inc. へようこそ</h1>
+        <p>世界中の企業に向けた、正確で迅速かつ透明性の高い財務報告を提供します。</p>
+        <p>Nexora Inc. では、ビジネスの数字が語る物語を大切にしています。その物語を、明確に、法令に準拠した形で、確信を持ってお伝えすることが私たちの使命です。成長段階の企業であれ、確立されたファンドであれ、ビジネスの運営に専念できるよう、財務報告の専門知識をご提供します。</p>
+    </header>
+
+    <section>
+        <h2>信頼できる財務報告パートナー</h2>
+        <p>年次報告書からファンドパフォーマンス分析まで、Nexora Inc. はお客様の組織が確信を持って意思決定するための財務上の透明性を提供します。GAAP・IFRS・業界固有の報告フレームワークにわたる深い業界知識を持つ認定アナリスト・会計士チームが、数字はすべてお任せします。</p>
+        <p>12カ国200社以上のクライアントへ10,000件以上のレポートを提供してきた実績と信頼があります。</p>
+    </section>
+
+    <section>
+        <h2>サービス概要</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>サービス</th>
+                    <th>対象</th>
+                    <th>対応基準</th>
+                    <th>提供形式</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>年次・四半期報告書</td>
+                    <td>上場企業・中堅企業</td>
+                    <td>GAAP / IFRS</td>
+                    <td>PDF・オンライン</td>
+                </tr>
+                <tr>
+                    <td>ファンドパフォーマンス報告</td>
+                    <td>投資ファンド・資産運用会社</td>
+                    <td>GIPS</td>
+                    <td>PDF・ダッシュボード</td>
+                </tr>
+                <tr>
+                    <td>規制・コンプライアンス報告</td>
+                    <td>金融機関・保険会社</td>
+                    <td>SOX / Basel III</td>
+                    <td>PDF・API連携</td>
+                </tr>
+                <tr>
+                    <td>ESG報告書</td>
+                    <td>全業種</td>
+                    <td>GRI / TCFD</td>
+                    <td>PDF・Web公開</td>
+                </tr>
+                <tr>
+                    <td>カスタム財務レポート</td>
+                    <td>スタートアップ・成長企業</td>
+                    <td>お客様基準</td>
+                    <td>要相談</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>お客様の声</h2>
+        <blockquote>
+            <p>「Nexora Inc. のおかげで、四半期報告の作成時間が50%削減されました。チームの対応も迅速で、非常に満足しています。」</p>
+            <footer>— 田中 健一、株式会社フィナンシャルコア CFO</footer>
+        </blockquote>
+        <blockquote>
+            <p>「IFRSへの移行は複雑でしたが、Nexora のエキスパートチームが丁寧にサポートしてくれました。」</p>
+            <footer>— 鈴木 美咲、グローバルアセットマネジメント株式会社 経理部長</footer>
+        </blockquote>
+    </section>
+
+    <section>
+        <h2>はじめましょう</h2>
+        <p><a href="/about">会社概要</a>をご覧いただくか、<a href="/team">チーム紹介</a>をご確認ください。お気軽に<a href="/contact">お問い合わせ</a>ください。</p>
+    </section>
+
+    <div class="cookie-banner" id="cookieBanner">
+        <p>このサイトではCookieを使用して利便性を向上させています。引き続きご利用いただくことで、Cookieの使用に同意したものとみなされます。</p>
+        <div>
+            <button id="declineBtn" onclick="handleCookies(false)">拒否する</button>
+            <button id="acceptBtn" onclick="handleCookies(true)">同意する</button>
+        </div>
+    </div>
+
+    <script>
+        const COOKIE_EXPIRY_MS = 5 * 60 * 1000;
+        const cookieEntry = localStorage.getItem('cookies_choice');
+        if (cookieEntry) {
+            const { timestamp } = JSON.parse(cookieEntry);
+            if (Date.now() - timestamp < COOKIE_EXPIRY_MS) {
+                document.getElementById('cookieBanner').style.display = 'none';
+            } else {
+                localStorage.removeItem('cookies_choice');
+            }
+        }
+        function handleCookies(accepted) {
+            localStorage.setItem('cookies_choice', JSON.stringify({ accepted, timestamp: Date.now() }));
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

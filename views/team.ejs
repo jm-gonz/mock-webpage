@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Team — Nexora Inc.</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <header>
+        <h1>Meet the Team</h1>
+        <p>The people behind Nexora Inc.</p>
+    </header>
+
+    <section>
+        <ul>
+            <% members.forEach(member => { %>
+            <li><strong><%= member.name %></strong> — <%= member.role %> <em>(<%= member.group %>)</em></li>
+            <% }) %>
+        </ul>
+    </section>
+
+    <nav style="margin-top: 1rem;">
+        <% if (page > 1) { %>
+            <a href="/team?page=<%= page - 1 %>">← Previous</a>
+        <% } %>
+        &nbsp;Page <%= page %> of <%= totalPages %>&nbsp;
+        <% if (page < totalPages) { %>
+            <a href="/team?page=<%= page + 1 %>">Next →</a>
+        <% } %>
+    </nav>
+
+    <%- include('partials/cookie') %>
+</body>
+</html>

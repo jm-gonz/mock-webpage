@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Nexora Inc.</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <header>
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you.</p>
+    </header>
+
+    <section>
+        <p>Email: <a href="mailto:info@nexorainc.com">info@nexorainc.com</a></p>
+        <p>Phone: (555) 123-4567</p>
+        <p>Address: 123 Innovation Drive, San Francisco, CA 94102</p>
+        <iframe
+            src="https://maps.google.com/maps?q=123+Market+Street,+San+Francisco,+CA+94102&output=embed"
+            width="600"
+            height="400"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+    </section>
+
+    <%- include('partials/cookie') %>
+</body>
+</html>

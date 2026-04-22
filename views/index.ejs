@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Inc. — Home</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body<%= captchaPassed ? '' : ' class="locked"' %>>
+    <%- include('partials/nav') %>
+
+    <header>
+        <h1>Welcome to Nexora Inc.</h1>
+        <p>Delivering accurate, timely, and transparent financial reports for businesses worldwide.</p>
+        <p>At Nexora Inc., we know that the numbers behind your business tell a story. Our mission is to make sure that story is told clearly, compliantly, and with confidence. Whether you're a growing enterprise or an established fund, we provide the financial reporting expertise you need to stay ahead.</p>
+    </header>
+
+    <section>
+        <h2>Your Trusted Financial Reporting Partner</h2>
+        <p>From annual reports to fund performance analysis, Nexora Inc. provides the financial clarity your organization needs to make confident decisions. Our certified team of analysts and accountants brings deep industry knowledge across GAAP, IFRS, and sector-specific reporting frameworks — so you can focus on running your business while we handle the numbers.</p>
+        <p>With over 10,000 reports delivered to 200+ clients across 12 countries, we have the experience and the trust of organizations that demand the best.</p>
+    </section>
+
+    <section>
+        <h2>Get Started</h2>
+        <p>Learn more <a href="/about">about us</a>, meet <a href="/team">our team</a>, or <a href="/contact">get in touch</a> today.</p>
+    </section>
+
+    <% if (!captchaPassed) { %>
+    <div class="captcha-overlay" id="captchaOverlay">
+        <div class="rc-widget">
+            <div class="rc-header">
+                <span>Select all matching images</span>
+                <span>reCAPTCHA</span>
+            </div>
+            <div class="rc-prompt" id="rcPrompt"></div>
+            <div class="rc-grid" id="rcGrid"></div>
+            <div class="rc-error" id="rcError"></div>
+            <div class="rc-footer">
+                <div class="rc-branding">
+                    <strong>reCAPTCHA</strong>
+                    <span>Privacy · Terms</span>
+                </div>
+                <button class="rc-verify" onclick="verifyCaptcha()">Verify</button>
+            </div>
+        </div>
+    </div>
+    <% } %>
+
+    <%- include('partials/cookie') %>
+
+    <script>
+        let selected = new Set();
+
+        function loadPuzzle() {
+            selected = new Set();
+            document.getElementById('rcError').textContent = '';
+            fetch('/captcha/puzzle')
+                .then(r => r.json())
+                .then(({ prompt, cells }) => {
+                    document.getElementById('rcPrompt').innerHTML = prompt;
+                    const grid = document.getElementById('rcGrid');
+                    grid.innerHTML = '';
+                    cells.forEach((emoji, i) => {
+                        const cell = document.createElement('div');
+                        cell.className = 'rc-cell';
+                        cell.textContent = emoji;
+                        cell.addEventListener('click', () => {
+                            if (selected.has(i)) {
+                                selected.delete(i);
+                                cell.classList.remove('selected');
+                            } else {
+                                selected.add(i);
+                                cell.classList.add('selected');
+                            }
+                        });
+                        grid.appendChild(cell);
+                    });
+                });
+        }
+
+        function verifyCaptcha() {
+            fetch('/captcha/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ selected: [...selected] })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('captchaOverlay').style.display = 'none';
+                        document.body.classList.remove('locked');
+                    } else {
+                        document.getElementById('rcError').textContent = 'Incorrect selection. Please try again.';
+                        loadPuzzle();
+                    }
+                });
+        }
+
+        loadPuzzle();
+    </script>
+</body>
+</html>

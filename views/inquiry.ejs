@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiry — Nexora Inc.</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <header>
+        <h1>Submit an Inquiry</h1>
+        <p>Have a question about our financial reporting services? Fill out the form below and we'll get back to you.</p>
+    </header>
+
+    <section>
+        <form action="/inquiry" method="post">
+            <label for="name">Full Name</label><br>
+            <input type="text" id="name" name="name" placeholder="Your full name" required><br><br>
+
+            <label for="email">Email Address</label><br>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required><br><br>
+
+            <label for="company">Company</label><br>
+            <input type="text" id="company" name="company" placeholder="Your company name"><br><br>
+
+            <label for="subject">Subject</label><br>
+            <select id="subject" name="subject" required>
+                <option value="" disabled selected>Select a topic</option>
+                <option value="annual">Annual / Quarterly Reports</option>
+                <option value="fund">Fund Performance Reports</option>
+                <option value="compliance">Regulatory &amp; Compliance Reports</option>
+                <option value="other">Other</option>
+            </select><br><br>
+
+            <label for="message">Message</label><br>
+            <textarea id="message" name="message" rows="5" placeholder="Describe your inquiry..." required></textarea><br><br>
+
+            <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div><br>
+
+            <button type="submit">Submit Inquiry</button>
+        </form>
+    </section>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <h2>Inquiry Sent!</h2>
+            <p>Thank you for reaching out. We've received your inquiry and will get back to you shortly.</p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <%- include('partials/cookie') %>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('successModal').classList.add('active');
+            this.reset();
+            if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
