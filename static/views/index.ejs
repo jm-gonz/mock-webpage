@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Inc. — Home</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body<%= captchaPassed ? '' : ' class="locked"' %>>
+    <%- include('partials/nav') %>
+
+    <div class="hero">
+        <h1>Financial Reporting You Can Trust</h1>
+        <p>Delivering accurate, timely, and transparent financial reports for businesses worldwide. We bring clarity to your numbers so you can focus on what matters.</p>
+        <div class="hero-btns">
+            <a href="/reports" class="btn-primary">View Reports</a>
+            <a href="/contact" class="btn-outline">Contact Us</a>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat"><span class="stat-number">10,000+</span><span class="stat-label">Reports Delivered</span></div>
+        <div class="stat"><span class="stat-number">200+</span><span class="stat-label">Clients Worldwide</span></div>
+        <div class="stat"><span class="stat-number">12</span><span class="stat-label">Countries</span></div>
+        <div class="stat"><span class="stat-number">15+</span><span class="stat-label">Years Experience</span></div>
+    </div>
+
+    <div class="section section-light">
+        <h2>Your Trusted Financial Reporting Partner</h2>
+        <p class="section-intro">From annual reports to fund performance analysis, Nexora Inc. provides the financial clarity your organisation needs to make confident decisions. Our certified team brings deep expertise across GAAP, IFRS, and sector-specific reporting frameworks.</p>
+        <div class="cards">
+            <div class="service-card">
+                <h3>Annual &amp; Quarterly Reports</h3>
+                <p>Comprehensive reporting aligned with GAAP and IFRS standards, delivered accurately and on time.</p>
+            </div>
+            <div class="service-card">
+                <h3>Fund Performance Analysis</h3>
+                <p>In-depth performance reporting for funds of all sizes, with clear and transparent metrics.</p>
+            </div>
+            <div class="service-card">
+                <h3>Regulatory &amp; Compliance</h3>
+                <p>Stay ahead of regulatory requirements with our dedicated compliance reporting expertise.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Ready to Get Started?</h2>
+        <p>Learn more about us, meet our team, or get in touch today.</p>
+        <div class="hero-btns">
+            <a href="/about" class="btn-primary">About Us</a>
+            <a href="/inquiry" class="btn-outline">Submit an Inquiry</a>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <span>&copy; 2025 Nexora Inc. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="/about">About</a>
+            <a href="/team">Team</a>
+            <a href="/reports">Reports</a>
+            <a href="/contact">Contact</a>
+            <a href="/inquiry">Inquiry</a>
+        </div>
+    </footer>
+
+    <% if (!captchaPassed) { %>
+    <div class="captcha-overlay" id="captchaOverlay">
+        <div class="rc-widget">
+            <div class="rc-header">
+                <span>Select all matching images</span>
+                <span>reCAPTCHA</span>
+            </div>
+            <div class="rc-prompt" id="rcPrompt"></div>
+            <div class="rc-grid" id="rcGrid"></div>
+            <div class="rc-error" id="rcError"></div>
+            <div class="rc-footer">
+                <div class="rc-branding">
+                    <strong>reCAPTCHA</strong>
+                    <span>Privacy · Terms</span>
+                </div>
+                <button class="rc-verify" onclick="verifyCaptcha()">Verify</button>
+            </div>
+        </div>
+    </div>
+    <% } %>
+
+    <%- include('partials/cookie') %>
+
+    <script>
+        let selected = new Set();
+
+        function loadPuzzle() {
+            selected = new Set();
+            document.getElementById('rcError').textContent = '';
+            fetch('/captcha/puzzle')
+                .then(r => r.json())
+                .then(({ prompt, cells }) => {
+                    document.getElementById('rcPrompt').innerHTML = prompt;
+                    const grid = document.getElementById('rcGrid');
+                    grid.innerHTML = '';
+                    cells.forEach((emoji, i) => {
+                        const cell = document.createElement('div');
+                        cell.className = 'rc-cell';
+                        cell.textContent = emoji;
+                        cell.addEventListener('click', () => {
+                            if (selected.has(i)) {
+                                selected.delete(i);
+                                cell.classList.remove('selected');
+                            } else {
+                                selected.add(i);
+                                cell.classList.add('selected');
+                            }
+                        });
+                        grid.appendChild(cell);
+                    });
+                });
+        }
+
+        function verifyCaptcha() {
+            fetch('/captcha/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ selected: [...selected] })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('captchaOverlay').style.display = 'none';
+                        document.body.classList.remove('locked');
+                    } else {
+                        document.getElementById('rcError').textContent = 'Incorrect selection. Please try again.';
+                        loadPuzzle();
+                    }
+                });
+        }
+
+        loadPuzzle();
+    </script>
+</body>
+</html>

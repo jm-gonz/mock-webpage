@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports — Nexora Inc.</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .summary-cards { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+        .card { background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 1rem 1.5rem; min-width: 160px; text-align: center; }
+        .card h3 { margin: 0 0 0.3rem; font-size: 0.9rem; color: #555; }
+        .card span { font-size: 1.8rem; font-weight: bold; }
+        .filters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .filters select, .filters input { padding: 0.4rem 0.6rem; font-size: 0.9rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid #ddd; font-size: 0.9rem; }
+        th { background: #f0f0f0; position: sticky; top: 0; z-index: 1; }
+        tr:hover { background: #fafafa; }
+        .badge { padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+        .badge-completed  { background: #e8f5e9; color: #2e7d32; }
+        .badge-pending    { background: #fff8e1; color: #f57f17; }
+        .badge-in-review  { background: #e3f2fd; color: #1565c0; }
+        #noResults { display: none; padding: 1rem; color: #888; }
+        #tableWrapper { height: 500px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; }
+        #tableWrapper table { width: 100%; border-collapse: collapse; }
+        #scrollSentinel { height: 40px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="page-hero">
+        <h1>Financial Reports</h1>
+        <p>Browse and filter all reports managed by Nexora Inc.</p>
+    </div>
+
+    <section>
+        <div class="summary-cards">
+            <div class="card"><h3>Total Reports</h3><span id="totalCount">—</span></div>
+            <div class="card"><h3>Completed</h3><span id="completedCount">—</span></div>
+            <div class="card"><h3>Pending</h3><span id="pendingCount">—</span></div>
+            <div class="card"><h3>In Review</h3><span id="reviewCount">—</span></div>
+        </div>
+
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search by client or report name...">
+            <select id="typeFilter">
+                <option value="">All Types</option>
+                <option value="Annual">Annual</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Fund Performance">Fund Performance</option>
+                <option value="Compliance">Compliance</option>
+            </select>
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="Completed">Completed</option>
+                <option value="Pending">Pending</option>
+                <option value="In Review">In Review</option>
+            </select>
+        </div>
+
+        <p id="noResults">No reports match your filters.</p>
+        <div id="tableWrapper">
+            <table id="reportsTable">
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Client</th>
+                        <th>Report Name</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="reportsBody"></tbody>
+            </table>
+            <div id="scrollSentinel"></div>
+        </div>
+    </section>
+
+    <%- include('partials/cookie') %>
+
+    <footer class="site-footer">
+        <span>&copy; 2025 Nexora Inc. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="/about">About</a>
+            <a href="/team">Team</a>
+            <a href="/reports">Reports</a>
+            <a href="/contact">Contact</a>
+            <a href="/inquiry">Inquiry</a>
+        </div>
+    </footer>
+
+    <script>
+        const statusClass = { 'Completed': 'badge-completed', 'Pending': 'badge-pending', 'In Review': 'badge-in-review' };
+        let currentPage = 0;
+        let loading = false;
+        let allLoaded = false;
+        let activeFilters = {};
+
+        function makeRow(r) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${r.id}</td><td>${r.client}</td><td>${r.name}</td>
+                <td>${r.type}</td><td>${r.date}</td>
+                <td><span class="badge ${statusClass[r.status]}">${r.status}</span></td>
+            `;
+            return tr;
+        }
+
+        function loadNextPage() {
+            if (loading || allLoaded) return;
+            loading = true;
+            const params = new URLSearchParams({ page: currentPage + 1, ...activeFilters });
+            fetch(`/api/reports?${params}`)
+                .then(r => r.json())
+                .then(({ data, total, page, pageSize }) => {
+                    if (page === 1) {
+                        document.getElementById('reportsBody').innerHTML = '';
+                        document.getElementById('totalCount').textContent = total;
+                        updateSummary();
+                    }
+                    data.forEach(r => document.getElementById('reportsBody').appendChild(makeRow(r)));
+                    currentPage = page;
+                    allLoaded = data.length < pageSize;
+                    document.getElementById('noResults').style.display = total === 0 ? 'block' : 'none';
+                    document.getElementById('scrollSentinel').textContent = allLoaded ? 'All reports loaded.' : '';
+                    if (allLoaded) observer.disconnect();
+                    loading = false;
+                    const sr = sentinel.getBoundingClientRect();
+                    const wr = wrapper.getBoundingClientRect();
+                    if (!allLoaded && sr.top < wr.bottom) loadNextPage();
+                });
+        }
+
+        function updateSummary() {
+            const params = new URLSearchParams({ ...activeFilters, pageSize: 1000 });
+            fetch(`/api/reports?${params}`)
+                .then(r => r.json())
+                .then(({ data }) => {
+                    document.getElementById('completedCount').textContent = data.filter(r => r.status === 'Completed').length;
+                    document.getElementById('pendingCount').textContent   = data.filter(r => r.status === 'Pending').length;
+                    document.getElementById('reviewCount').textContent    = data.filter(r => r.status === 'In Review').length;
+                });
+        }
+
+        function applyFilters() {
+            activeFilters = {};
+            const search = document.getElementById('searchInput').value.trim();
+            const type   = document.getElementById('typeFilter').value;
+            const status = document.getElementById('statusFilter').value;
+            if (search) activeFilters.search = search;
+            if (type)   activeFilters.type   = type;
+            if (status) activeFilters.status = status;
+            currentPage = 0;
+            allLoaded = false;
+            document.getElementById('scrollSentinel').textContent = '';
+            observer.observe(sentinel);
+            loadNextPage();
+        }
+
+        const sentinel = document.getElementById('scrollSentinel');
+        const wrapper  = document.getElementById('tableWrapper');
+        const observer = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) loadNextPage();
+        }, { root: wrapper, threshold: 0.1 });
+
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('typeFilter').addEventListener('change', applyFilters);
+        document.getElementById('statusFilter').addEventListener('change', applyFilters);
+
+        applyFilters();
+    </script>
+</body>
+</html>

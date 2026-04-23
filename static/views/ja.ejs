@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Inc. — ホーム</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/ja">ホーム</a>
+        <div class="dropdown">
+            <a href="/about">会社情報 ▾</a>
+            <div class="dropdown-menu">
+                <a href="/about">会社概要</a>
+                <a href="/team">チーム紹介</a>
+            </div>
+        </div>
+        <a href="/reports">レポート</a>
+        <div class="dropdown">
+            <a href="/contact">お問い合わせ ▾</a>
+            <div class="dropdown-menu">
+                <a href="/contact">お問い合わせ</a>
+                <a href="/inquiry">お問い合わせフォーム</a>
+            </div>
+        </div>
+        <a href="/" style="margin-left:auto; font-size:0.85rem;">🇬🇧 English</a>
+    </nav>
+
+    <div class="hero">
+        <h1>Nexora Inc. へようこそ</h1>
+        <p>世界中の企業に向けた、正確で迅速かつ透明性の高い財務報告を提供します。</p>
+        <div class="hero-btns">
+            <a href="/reports" class="btn-primary">レポートを見る</a>
+            <a href="/contact" class="btn-outline">お問い合わせ</a>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat"><span class="stat-number">10,000+</span><span class="stat-label">レポート提供数</span></div>
+        <div class="stat"><span class="stat-number">200+</span><span class="stat-label">クライアント数</span></div>
+        <div class="stat"><span class="stat-number">12</span><span class="stat-label">対応国数</span></div>
+        <div class="stat"><span class="stat-number">15+</span><span class="stat-label">年の実績</span></div>
+    </div>
+
+    <div class="section section-light">
+        <h2>信頼できる財務報告パートナー</h2>
+        <p class="section-intro">年次報告書からファンドパフォーマンス分析まで、Nexora Inc. はお客様の組織が確信を持って意思決定するための財務上の透明性を提供します。GAAP・IFRS・業界固有の報告フレームワークにわたる深い業界知識を持つ認定アナリスト・会計士チームが、数字はすべてお任せします。</p>
+        <div class="cards">
+            <div class="service-card">
+                <h3>年次・四半期報告書</h3>
+                <p>GAAP・IFRS基準に準拠した包括的な報告書を、正確かつ期日通りにご提供します。</p>
+            </div>
+            <div class="service-card">
+                <h3>ファンドパフォーマンス分析</h3>
+                <p>あらゆる規模のファンドに対応した詳細なパフォーマンス報告書を作成します。</p>
+            </div>
+            <div class="service-card">
+                <h3>規制・コンプライアンス報告</h3>
+                <p>最新の規制要件に対応したコンプライアンス報告書の作成をサポートします。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section-gray">
+        <h2>サービス概要</h2>
+        <table>
+            <thead>
+                <tr><th>サービス</th><th>対象</th><th>対応基準</th><th>提供形式</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>年次・四半期報告書</td><td>上場企業・中堅企業</td><td>GAAP / IFRS</td><td>PDF・オンライン</td></tr>
+                <tr><td>ファンドパフォーマンス報告</td><td>投資ファンド・資産運用会社</td><td>GIPS</td><td>PDF・ダッシュボード</td></tr>
+                <tr><td>規制・コンプライアンス報告</td><td>金融機関・保険会社</td><td>SOX / Basel III</td><td>PDF・API連携</td></tr>
+                <tr><td>ESG報告書</td><td>全業種</td><td>GRI / TCFD</td><td>PDF・Web公開</td></tr>
+                <tr><td>カスタム財務レポート</td><td>スタートアップ・成長企業</td><td>お客様基準</td><td>要相談</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section section-light">
+        <h2>お客様の声</h2>
+        <blockquote>
+            <p>「Nexora Inc. のおかげで、四半期報告の作成時間が50%削減されました。チームの対応も迅速で、非常に満足しています。」</p>
+            <footer>— 田中 健一、株式会社フィナンシャルコア CFO</footer>
+        </blockquote>
+        <blockquote>
+            <p>「IFRSへの移行は複雑でしたが、Nexora のエキスパートチームが丁寧にサポートしてくれました。」</p>
+            <footer>— 鈴木 美咲、グローバルアセットマネジメント株式会社 経理部長</footer>
+        </blockquote>
+    </div>
+
+    <div class="cta-section">
+        <h2>はじめましょう</h2>
+        <p><a href="/about" style="color:#c9a84c;">会社概要</a>をご覧いただくか、お気軽に<a href="/contact" style="color:#c9a84c;">お問い合わせ</a>ください。</p>
+        <div class="hero-btns">
+            <a href="/about" class="btn-primary">会社概要</a>
+            <a href="/inquiry" class="btn-outline">お問い合わせフォーム</a>
+        </div>
+    </div>
+
+    <%- include('partials/cookie') %>
+
+    <footer class="site-footer">
+        <span>&copy; 2025 Nexora Inc. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="/about">会社情報</a>
+            <a href="/team">チーム</a>
+            <a href="/reports">レポート</a>
+            <a href="/contact">お問い合わせ</a>
+            <a href="/inquiry">フォーム</a>
+        </div>
+    </footer>
+</body>
+</html>
