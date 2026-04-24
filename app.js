@@ -157,23 +157,33 @@ app.get('/api/reports', (req, res) => {
 const PUZZLES = [
     {
         prompt:  'Select all squares with an <b>animal</b>',
-        cells:   ['🚗', '🐶', '🌲', '🐱', '📱', '🐸', '✈️', '🐻', '🎸'],
-        correct: [1, 3, 5, 7]
+        cells:   ['🐶', '🚗', '🐱', '📱', '🐸', '🎸', '🐻', '✈️', '🏠'],
+        correct: [0, 2, 4, 6]
     },
     {
         prompt:  'Select all squares with <b>food</b>',
-        cells:   ['🍕', '🚀', '🍔', '🌙', '🍎', '🏠', '🍣', '🎈', '🍰'],
-        correct: [0, 2, 4, 6, 8]
+        cells:   ['🚀', '🍕', '🌙', '🍔', '📱', '🍎', '🎸', '💻', '🍣'],
+        correct: [1, 3, 5, 8]
     },
     {
         prompt:  'Select all squares with a <b>vehicle</b>',
-        cells:   ['🐶', '🚗', '🌲', '✈️', '📱', '🚢', '🎸', '🚂', '🍕'],
-        correct: [1, 3, 5, 7]
+        cells:   ['🚗', '🌲', '🐶', '✈️', '📱', '🚢', '🎸', '🚂', '🏠'],
+        correct: [0, 3, 5, 7]
     },
     {
         prompt:  'Select all squares with a <b>plant or nature</b>',
-        cells:   ['🚗', '🌸', '🐶', '🌿', '📱', '🌳', '✈️', '🍄', '🎸'],
-        correct: [1, 3, 5, 7]
+        cells:   ['🚗', '📱', '🌸', '🎸', '🌿', '✈️', '🌳', '💻', '🍄'],
+        correct: [2, 4, 6, 8]
+    },
+    {
+        prompt:  'Select all squares with an <b>animal</b>',
+        cells:   ['🚗', '🐧', '📱', '🎸', '🦊', '✈️', '🐮', '🏠', '🐷'],
+        correct: [1, 4, 6, 8]
+    },
+    {
+        prompt:  'Select all squares with <b>food</b>',
+        cells:   ['🍜', '🚀', '📱', '🌮', '🎈', '💻', '🍩', '🏠', '🍇'],
+        correct: [0, 3, 6, 8]
     }
 ];
 
@@ -216,7 +226,20 @@ app.get('/contact', (_, res) => res.render('contact'));
 app.route('/inquiry')
     .get( (_, res) => res.render('inquiry'))
     .post((_, res) => res.render('inquiry'));
-app.get('/ja', (_, res) => res.render('ja'));
+app.get('/ja', (_, res) => res.render('ja/index'));
+app.get('/ja/about',   (_, res) => res.render('ja/about'));
+app.get('/ja/team', (req, res) => {
+    const totalPages = Math.ceil(TEAM_MEMBERS.length / PER_PAGE);
+    let page = parseInt(req.query.page) || 1;
+    page = Math.min(Math.max(1, page), totalPages);
+    const members = TEAM_MEMBERS.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+    res.render('ja/team', { members, page, totalPages });
+});
+app.get('/ja/reports', (_, res) => res.render('ja/reports'));
+app.get('/ja/contact', (_, res) => res.render('ja/contact'));
+app.route('/ja/inquiry')
+    .get( (_, res) => res.render('ja/inquiry'))
+    .post((_, res) => res.render('ja/inquiry'));
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT);

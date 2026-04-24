@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>チーム紹介 — Nexora Inc.</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="page-hero">
+        <h1>チーム紹介</h1>
+        <p>Nexora Inc. を支える人々</p>
+    </div>
+
+    <div class="section section-gray">
+        <div class="team-grid">
+            <% members.forEach(member => { %>
+            <div class="member-card">
+                <h3><%= member.name %></h3>
+                <p class="role"><%= member.role %></p>
+                <p class="group"><%= member.group %></p>
+            </div>
+            <% }) %>
+        </div>
+        <div class="pagination">
+            <% if (page > 1) { %><a href="/ja/team?page=<%= page - 1 %>">← 前へ</a><% } %>
+            <span><%= page %> / <%= totalPages %> ページ</span>
+            <% if (page < totalPages) { %><a href="/ja/team?page=<%= page + 1 %>">次へ →</a><% } %>
+        </div>
+    </div>
+
+    <%- include('partials/cookie') %>
+
+    <footer class="site-footer">
+        <span>&copy; 2025 Nexora Inc. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="/ja/about">会社情報</a>
+            <a href="/ja/team">チーム</a>
+            <a href="/ja/reports">レポート</a>
+            <a href="/ja/contact">お問い合わせ</a>
+            <a href="/ja/inquiry">フォーム</a>
+        </div>
+    </footer>
+</body>
+</html>

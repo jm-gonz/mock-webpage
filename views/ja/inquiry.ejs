@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせフォーム — Nexora Inc.</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="page-hero">
+        <h1>お問い合わせフォーム</h1>
+        <p>財務報告サービスについてのご質問はこちらからお気軽にお送りください。</p>
+    </div>
+
+    <div class="section section-light">
+        <div class="form-wrap">
+            <form action="/ja/inquiry" method="post">
+                <div class="form-group">
+                    <label for="name">お名前</label>
+                    <input type="text" id="name" name="name" placeholder="お名前を入力してください" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">メールアドレス</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">会社名</label>
+                    <input type="text" id="company" name="company" placeholder="会社名を入力してください">
+                </div>
+                <div class="form-group">
+                    <label for="subject">件名</label>
+                    <select id="subject" name="subject" required>
+                        <option value="" disabled selected>トピックを選択してください</option>
+                        <option value="annual">年次・四半期報告書</option>
+                        <option value="fund">ファンドパフォーマンス報告書</option>
+                        <option value="compliance">規制・コンプライアンス報告書</option>
+                        <option value="other">その他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">メッセージ</label>
+                    <textarea id="message" name="message" rows="5" placeholder="お問い合わせ内容をご記入ください..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">送信する</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <h2>送信完了</h2>
+            <p>お問い合わせを受け付けました。近日中にご連絡いたします。</p>
+            <button onclick="closeModal()">閉じる</button>
+        </div>
+    </div>
+
+    <%- include('partials/cookie') %>
+
+    <footer class="site-footer">
+        <span>&copy; 2025 Nexora Inc. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="/ja/about">会社情報</a>
+            <a href="/ja/team">チーム</a>
+            <a href="/ja/reports">レポート</a>
+            <a href="/ja/contact">お問い合わせ</a>
+            <a href="/ja/inquiry">フォーム</a>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('successModal').classList.add('active');
+            this.reset();
+        });
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
