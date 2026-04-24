@@ -15,5 +15,11 @@
             <a href="/inquiry">Inquiry</a>
         </div>
     </div>
-    <a href="/ja" style="margin-left:auto; font-size:0.85rem; color:#666;">🇯🇵 日本語</a>
+    <a href="/ja" id="langLink" style="margin-left:auto; font-size:0.85rem;">🇯🇵 日本語</a>
+    <script>
+        (function() {
+            const p = window.location.pathname;
+            document.getElementById('langLink').href = (p === '/' ? '/ja' : '/ja' + p) + window.location.search;
+        })();
+    </script>
 </nav>

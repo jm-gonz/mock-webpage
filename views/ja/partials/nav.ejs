@@ -1,0 +1,25 @@
+<nav>
+    <a href="/ja">ホーム</a>
+    <div class="dropdown">
+        <a href="/ja/about">会社情報 ▾</a>
+        <div class="dropdown-menu">
+            <a href="/ja/about">会社概要</a>
+            <a href="/ja/team">チーム紹介</a>
+        </div>
+    </div>
+    <a href="/ja/reports">レポート</a>
+    <div class="dropdown">
+        <a href="/ja/contact">お問い合わせ ▾</a>
+        <div class="dropdown-menu">
+            <a href="/ja/contact">お問い合わせ</a>
+            <a href="/ja/inquiry">フォーム</a>
+        </div>
+    </div>
+    <a href="/" id="langLink" style="margin-left:auto; font-size:0.85rem;">🇬🇧 English</a>
+    <script>
+        (function() {
+            const p = window.location.pathname;
+            document.getElementById('langLink').href = (p === '/ja' ? '/' : p.replace(/^\/ja/, '')) + window.location.search;
+        })();
+    </script>
+</nav>

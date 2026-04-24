@@ -9,22 +9,60 @@
 <body<%= captchaPassed ? '' : ' class="locked"' %>>
     <%- include('partials/nav') %>
 
-    <header>
-        <h1>Welcome to Nexora Inc.</h1>
-        <p>Delivering accurate, timely, and transparent financial reports for businesses worldwide.</p>
-        <p>At Nexora Inc., we know that the numbers behind your business tell a story. Our mission is to make sure that story is told clearly, compliantly, and with confidence. Whether you're a growing enterprise or an established fund, we provide the financial reporting expertise you need to stay ahead.</p>
-    </header>
+    <div class="hero">
+        <h1>Financial Reporting You Can Trust</h1>
+        <p>Delivering accurate, timely, and transparent financial reports for businesses worldwide. We bring clarity to your numbers so you can focus on what matters.</p>
+        <div class="hero-btns">
+            <a href="/reports" class="btn-primary">View Reports</a>
+            <a href="/contact" class="btn-outline">Contact Us</a>
+        </div>
+    </div>
 
-    <section>
+    <div class="stats-bar">
+        <div class="stat"><span class="stat-number">10,000+</span><span class="stat-label">Reports Delivered</span></div>
+        <div class="stat"><span class="stat-number">200+</span><span class="stat-label">Clients Worldwide</span></div>
+        <div class="stat"><span class="stat-number">12</span><span class="stat-label">Countries</span></div>
+        <div class="stat"><span class="stat-number">15+</span><span class="stat-label">Years Experience</span></div>
+    </div>
+
+    <div class="section section-light">
         <h2>Your Trusted Financial Reporting Partner</h2>
-        <p>From annual reports to fund performance analysis, Nexora Inc. provides the financial clarity your organization needs to make confident decisions. Our certified team of analysts and accountants brings deep industry knowledge across GAAP, IFRS, and sector-specific reporting frameworks — so you can focus on running your business while we handle the numbers.</p>
-        <p>With over 10,000 reports delivered to 200+ clients across 12 countries, we have the experience and the trust of organizations that demand the best.</p>
-    </section>
+        <p class="section-intro">From annual reports to fund performance analysis, Nexora Inc. provides the financial clarity your organisation needs to make confident decisions. Our certified team brings deep expertise across GAAP, IFRS, and sector-specific reporting frameworks.</p>
+        <div class="cards">
+            <div class="service-card">
+                <h3>Annual &amp; Quarterly Reports</h3>
+                <p>Comprehensive reporting aligned with GAAP and IFRS standards, delivered accurately and on time.</p>
+            </div>
+            <div class="service-card">
+                <h3>Fund Performance Analysis</h3>
+                <p>In-depth performance reporting for funds of all sizes, with clear and transparent metrics.</p>
+            </div>
+            <div class="service-card">
+                <h3>Regulatory &amp; Compliance</h3>
+                <p>Stay ahead of regulatory requirements with our dedicated compliance reporting expertise.</p>
+            </div>
+        </div>
+    </div>
 
-    <section>
-        <h2>Get Started</h2>
-        <p>Learn more <a href="/about">about us</a>, meet <a href="/team">our team</a>, or <a href="/contact">get in touch</a> today.</p>
-    </section>
+    <div class="cta-section">
+        <h2>Ready to Get Started?</h2>
+        <p>Learn more about us, meet our team, or get in touch today.</p>
+        <div class="hero-btns">
+            <a href="/about" class="btn-primary">About Us</a>
+            <a href="/inquiry" class="btn-outline">Submit an Inquiry</a>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <span>&copy; 2025 Nexora Inc. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="/about">About</a>
+            <a href="/team">Team</a>
+            <a href="/reports">Reports</a>
+            <a href="/contact">Contact</a>
+            <a href="/inquiry">Inquiry</a>
+        </div>
+    </footer>
 
     <% if (!captchaPassed) { %>
     <div class="captcha-overlay" id="captchaOverlay">

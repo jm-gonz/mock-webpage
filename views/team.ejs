@@ -9,29 +9,39 @@
 <body>
     <%- include('partials/nav') %>
 
-    <header>
+    <div class="page-hero">
         <h1>Meet the Team</h1>
         <p>The people behind Nexora Inc.</p>
-    </header>
+    </div>
 
-    <section>
-        <ul>
+    <div class="section section-gray">
+        <div class="team-grid">
             <% members.forEach(member => { %>
-            <li><strong><%= member.name %></strong> — <%= member.role %> <em>(<%= member.group %>)</em></li>
+            <div class="member-card">
+                <h3><%= member.name %></h3>
+                <p class="role"><%= member.role %></p>
+                <p class="group"><%= member.group %></p>
+            </div>
             <% }) %>
-        </ul>
-    </section>
-
-    <nav style="margin-top: 1rem;">
-        <% if (page > 1) { %>
-            <a href="/team?page=<%= page - 1 %>">← Previous</a>
-        <% } %>
-        &nbsp;Page <%= page %> of <%= totalPages %>&nbsp;
-        <% if (page < totalPages) { %>
-            <a href="/team?page=<%= page + 1 %>">Next →</a>
-        <% } %>
-    </nav>
+        </div>
+        <div class="pagination">
+            <% if (page > 1) { %><a href="/team?page=<%= page - 1 %>">← Previous</a><% } %>
+            <span>Page <%= page %> of <%= totalPages %></span>
+            <% if (page < totalPages) { %><a href="/team?page=<%= page + 1 %>">Next →</a><% } %>
+        </div>
+    </div>
 
     <%- include('partials/cookie') %>
+
+    <footer class="site-footer">
+        <span>&copy; 2025 Nexora Inc. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="/about">About</a>
+            <a href="/team">Team</a>
+            <a href="/reports">Reports</a>
+            <a href="/contact">Contact</a>
+            <a href="/inquiry">Inquiry</a>
+        </div>
+    </footer>
 </body>
 </html>

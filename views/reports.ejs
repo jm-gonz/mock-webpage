@@ -29,10 +29,10 @@
 <body>
     <%- include('partials/nav') %>
 
-    <header>
+    <div class="page-hero">
         <h1>Financial Reports</h1>
         <p>Browse and filter all reports managed by Nexora Inc.</p>
-    </header>
+    </div>
 
     <section>
         <div class="summary-cards">
@@ -79,6 +79,17 @@
     </section>
 
     <%- include('partials/cookie') %>
+
+    <footer class="site-footer">
+        <span>&copy; 2025 Nexora Inc. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="/about">About</a>
+            <a href="/team">Team</a>
+            <a href="/reports">Reports</a>
+            <a href="/contact">Contact</a>
+            <a href="/inquiry">Inquiry</a>
+        </div>
+    </footer>
 
     <script>
         const statusClass = { 'Completed': 'badge-completed', 'Pending': 'badge-pending', 'In Review': 'badge-in-review' };

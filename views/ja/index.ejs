@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Inc. — ホーム</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <div class="hero">
+        <h1>Nexora Inc. へようこそ</h1>
+        <p>世界中の企業に向けた、正確で迅速かつ透明性の高い財務報告を提供します。ビジネスの運営に専念できるよう、財務報告の専門知識をご提供します。</p>
+        <div class="hero-btns">
+            <a href="/ja/reports" class="btn-primary">レポートを見る</a>
+            <a href="/ja/contact" class="btn-outline">お問い合わせ</a>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat"><span class="stat-number">10,000+</span><span class="stat-label">レポート提供数</span></div>
+        <div class="stat"><span class="stat-number">200+</span><span class="stat-label">クライアント数</span></div>
+        <div class="stat"><span class="stat-number">12</span><span class="stat-label">対応国数</span></div>
+        <div class="stat"><span class="stat-number">15+</span><span class="stat-label">年の実績</span></div>
+    </div>
+
+    <div class="section section-light">
+        <h2>信頼できる財務報告パートナー</h2>
+        <p class="section-intro">年次報告書からファンドパフォーマンス分析まで、Nexora Inc. はお客様の組織が確信を持って意思決定するための財務上の透明性を提供します。GAAP・IFRS・業界固有の報告フレームワークにわたる深い業界知識を持つ認定アナリスト・会計士チームが、数字はすべてお任せします。</p>
+        <div class="cards">
+            <div class="service-card">
+                <h3>年次・四半期報告書</h3>
+                <p>GAAP・IFRS基準に準拠した包括的な報告書を、正確かつ期日通りにご提供します。</p>
+            </div>
+            <div class="service-card">
+                <h3>ファンドパフォーマンス分析</h3>
+                <p>あらゆる規模のファンドに対応した詳細なパフォーマンス報告書を作成します。</p>
+            </div>
+            <div class="service-card">
+                <h3>規制・コンプライアンス報告</h3>
+                <p>最新の規制要件に対応したコンプライアンス報告書の作成をサポートします。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>はじめましょう</h2>
+        <p>会社概要をご覧いただくか、チームをご紹介します。お気軽にお問い合わせください。</p>
+        <div class="hero-btns">
+            <a href="/ja/about" class="btn-primary">会社概要</a>
+            <a href="/ja/inquiry" class="btn-outline">お問い合わせフォーム</a>
+        </div>
+    </div>
+
+    <%- include('partials/cookie') %>
+
+    <footer class="site-footer">
+        <span>&copy; 2025 Nexora Inc. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="/ja/about">会社情報</a>
+            <a href="/ja/team">チーム</a>
+            <a href="/ja/reports">レポート</a>
+            <a href="/ja/contact">お問い合わせ</a>
+            <a href="/ja/inquiry">フォーム</a>
+        </div>
+    </footer>
+</body>
+</html>
